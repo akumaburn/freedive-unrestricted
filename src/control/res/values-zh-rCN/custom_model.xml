@@ -2,8 +2,8 @@
     <string name="model_title">选择模型</string>
     <string name="model_disclosure">服务商可能保存请求并收取费用。</string>
     <string name="model_address">兼容 OpenAI 的服务地址</string>
-    <string name="model_url_hint">https://…/v1</string>
-    <string name="model_url_local">使用 HTTPS，或在本机使用不带密钥的 http://127.0.0.1:8080/v1。请勿将密钥放入网址。</string>
+    <string name="model_url_hint">http://…/v1 或 https://…/v1</string>
+    <string name="model_url_local">任意地址均可使用 HTTP 或 HTTPS，包括自签名 HTTPS 服务器。请勿将密钥放入网址。</string>
     <string name="model_identifier">模型 ID</string>
     <string name="model_id_hint">输入模型 ID</string>
     <string name="model_live_key">如需实时模式，请选择 gpt-realtime 系列模型。需开通付费的 OpenAI API 服务。</string>
@@ -22,7 +22,7 @@
     <string name="model_cost_result">估计 %1$s</string>
     <string name="model_no_usage">未返回词元用量。请向服务商查询费用。</string>
     <string name="model_bad_rates">请填写两项非负价格，最多六位小数，或全部留空。</string>
-    <string name="model_bad_config">请检查密钥和服务器地址。自定义地址须以 /v1 结尾。HTTP 仅限 127.0.0.1 且不可带密钥。</string>
+    <string name="model_bad_config">请检查密钥和服务器地址。请输入 http:// 或 https:// 网址。请勿将密钥放入网址。</string>
     <string name="model_use">在本次运行中使用</string>
     <string name="model_forget">清除模型</string>
     <string name="model_ask">询问模型</string>

@@ -139,7 +139,7 @@ The emulator hears your computer’s microphone only when **Virtual microphone u
 
 | Message | What to do |
 | --- | --- |
-| Check the key and server address. Custom URLs must end in /v1. HTTP works only on 127.0.0.1 without a key. | Use HTTPS, or `http://127.0.0.1:<port>/v1` with no key. `localhost`, `10.0.2.2` and LAN addresses need HTTPS. Leave out query strings. |
+| Check the key and server address. Enter an http:// or https:// URL. Never put a key in the URL. | Use an `http://` or `https://` address with no key in the URL. Custom servers accept HTTP and self-signed HTTPS. Leave out query strings. |
 | No models found. Check the server and key or enter a model ID. | The picker calls `GET /models` under the base URL. Check that the server is running and supports it, or type the model ID. |
 | Could not reach the model. Check the server and network. | Check the network and the address. For a server on your computer, see below. |
 | The provider rejected the API key. | The server returned 401. Check or replace the key. |

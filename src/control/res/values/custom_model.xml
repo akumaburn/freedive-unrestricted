@@ -2,8 +2,8 @@
     <string name="model_title">Choose a model</string>
     <string name="model_disclosure">Providers may store requests and charge for use.</string>
     <string name="model_address">OpenAI-compatible base URL</string>
-    <string name="model_url_hint">https://…/v1</string>
-    <string name="model_url_local">Use HTTPS, or http://127.0.0.1:8080/v1 for a local server without a key. Never put a key in the URL.</string>
+    <string name="model_url_hint">http://…/v1 or https://…/v1</string>
+    <string name="model_url_local">HTTP or HTTPS works on any address, including self-signed HTTPS servers. Never put a key in the URL.</string>
     <string name="model_identifier">Model ID</string>
     <string name="model_id_hint">Enter a model ID</string>
     <string name="model_live_key">For Live mode, choose a gpt-realtime model. You need paid OpenAI API access.</string>
@@ -22,7 +22,7 @@
     <string name="model_cost_result">Estimated %1$s</string>
     <string name="model_no_usage">No token usage reported. Check your provider for charges.</string>
     <string name="model_bad_rates">Use two nonnegative rates with at most six decimal places, or leave both blank.</string>
-    <string name="model_bad_config">Check the key and server address. Custom URLs must end in /v1. HTTP works only on 127.0.0.1 without a key.</string>
+    <string name="model_bad_config">Check the key and server address. Enter an http:// or https:// URL. Never put a key in the URL.</string>
     <string name="model_use">Use for this session</string>
     <string name="model_forget">Forget model</string>
     <string name="model_ask">Ask model</string>

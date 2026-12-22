@@ -404,7 +404,8 @@ internal class RealtimeChannel(private val config: PlannerConfig) : WebSocketLis
     private companion object {
         val http by lazy {
             OkHttpClient.Builder().connectTimeout(8, TimeUnit.SECONDS).pingInterval(15, TimeUnit.SECONDS)
-                .followRedirects(false).followSslRedirects(false).retryOnConnectionFailure(false).build()
+                .followRedirects(false).followSslRedirects(false).retryOnConnectionFailure(false)
+                .trustAnyCertificate().build()
         }
 
         fun errorCode(error: JSONObject?): PlannerError {

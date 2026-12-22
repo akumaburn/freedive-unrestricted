@@ -88,11 +88,16 @@ internal class PlannerConfig(
             return null
         }
         val host = uri.host ?: return null
-        if (uri.scheme != "https" && !(uri.scheme == "http" && host == "127.0.0.1" && token.isEmpty())) return null
+        val custom = provider == ModelProvider.CUSTOM
+        if (custom) {
+            if (uri.scheme != "http" && uri.scheme != "https") return null
+        } else if (uri.scheme != "https" && !(uri.scheme == "http" && host == "127.0.0.1" && token.isEmpty())) {
+            return null
+        }
         if (uri.port != -1 && uri.port !in 1..65535) return null
         val authority = if (uri.port == -1) host else "$host:${uri.port}"
         if (uri.rawAuthority != authority || uri.rawQuery != null || uri.rawFragment != null) return null
-        if (provider == ModelProvider.CUSTOM && !Regex("""(?:/[A-Za-z0-9._~-]+)*/v1/?""").matches(uri.rawPath)) return null
+        if (custom && !Regex("""(?:/[A-Za-z0-9._~-]+)*/?""").matches(uri.rawPath)) return null
         if (uri.rawPath.split('/').any { it == "." || it == ".." }) return null
         return baseUrl.removeSuffix("/")
     }

@@ -48,7 +48,7 @@ Start with a 4B model. Move up only if it fails your tasks.
 
 ## Connect over USB
 
-Over USB, `adb reverse` maps a port on the phone to the same port on your computer. Freedive connects to `127.0.0.1` on the phone and reaches the server on your computer. Freedive allows plain HTTP only for this address and only without a key, so leave API keys off the server.
+Over USB, `adb reverse` maps a port on the phone to the same port on your computer. Freedive connects to `127.0.0.1` on the phone and reaches the server on your computer. The **Ollama** and **LM Studio** presets use plain HTTP on `127.0.0.1` with no key. Choose **Custom server** to enter any other address or a key.
 
 Every runtime follows the same steps:
 
@@ -115,12 +115,9 @@ If the server returns an error when the switch is on, turn it off.
 
 ## Over Wi-Fi
 
-Freedive refuses plain HTTP to any address except `127.0.0.1`. An address such as `http://192.168.1.20:11434/v1` will not connect. This is on purpose. Your goal and screen text would cross the network unencrypted.
+Choose **Custom server** and enter the computer’s LAN address, such as `http://192.168.1.20:11434/v1`. Both HTTP and HTTPS are accepted, and HTTPS certificates are not verified, including self-signed ones.
 
-You have two options:
-
-- **Keep USB.** `adb reverse` works the same with any runtime.
-- **Use HTTPS.** Put the server behind a reverse proxy with a certificate from a public certificate authority, for a domain name you control. Choose **Custom server** and enter `https://<your domain>/v1`. Freedive keeps Android's [default trust settings](https://developer.android.com/privacy-and-security/security-config), which accept only system certificates. A self-signed certificate or one you install on the phone won't work. Require an API key on the server and enter it in Freedive's key field.
+The preset **Ollama** and **LM Studio** options still use `127.0.0.1` over plain HTTP without a key. To reach them over Wi-Fi, use **Custom server** with their LAN address and port.
 
 Don't open the server to your whole network without a key. Ollama, LM Studio and llama.cpp all listen only on `127.0.0.1` by default.
 
@@ -130,9 +127,9 @@ Don't open the server to your whole network without a key. Ollama, LM Studio and
 | --- | --- |
 | **List available models** finds nothing | The server is running and a model is downloaded or loaded. `adb reverse` uses the same port as the server. Run it again after you reconnect the cable. |
 | *Could not reach the model* | The same checks. On your computer, run `curl http://127.0.0.1:8080/v1/models` with your port. It should list your model. |
-| *The server declined the request* | A 404 usually means a wrong path or port. The base URL must end in `/v1` and point at the model server. Check the model ID too. |
-| *Check the key and server address* | Custom addresses must end in `/v1`. HTTP works only on `127.0.0.1` with the key field empty. |
-| *The provider rejected the API key* | Over USB, start the server without an API key. Freedive doesn't accept a key with plain HTTP. |
+| *The server declined the request* | A 404 usually means a wrong path or port. Check that the base URL points at the model server and check the model ID too. |
+| *Check the key and server address* | Enter an `http://` or `https://` address without a key in the URL. |
+| *The provider rejected the API key* | Check the key. The **Ollama** and **LM Studio** presets do not accept a key with plain HTTP. |
 | *The model timed out* | The server loads the model on the first request. Load it before you start, as shown above. The model list and short requests stop after 30 seconds. |
 | *The reply was not a supported plan* | The model added text around the JSON or wrote an action Freedive doesn't support. Turn off thinking or try a larger model. |
 | *This request is too large* or *The reply was cut short* | Raise the context length with `OLLAMA_CONTEXT_LENGTH`, `-c` for llama.cpp, or the context setting when you load a model in LM Studio. Thinking also uses output tokens. See [Turn off thinking](#turn-off-thinking). |

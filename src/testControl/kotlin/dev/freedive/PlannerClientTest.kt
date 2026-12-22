@@ -18,6 +18,7 @@ class PlannerClientTest {
             assertEquals(provider.url + "/models", selected.modelsEndpoint.toString())
             assertEquals(provider.url + "/chat/completions", selected.endpoint.toString())
             assertNull(config("https://other.example/v1", "synthetic-key").modelsEndpoint)
+            assertNull(PlannerConfig("http://example.org/v1", "chosen", "synthetic-key", provider = provider).modelsEndpoint)
             assertFalse(config(provider.url, "").isValid)
         }
         for (provider in listOf(ModelProvider.OLLAMA, ModelProvider.LM_STUDIO)) {
@@ -31,22 +32,28 @@ class PlannerClientTest {
         assertFalse(PlannerConfig("", phone.model, "secret", provider = ModelProvider.PHONE).isValid)
     }
 
-    @Test fun onlyAnExplicitLoopbackCanUsePlainHttp() {
+    @Test fun customServersAcceptAnyHttpOrHttpsAddressWithoutCertificateChecks() {
         assertTrue(local.isValid)
         assertEquals("http://127.0.0.1:8080/v1/chat/completions", local.endpoint.toString())
-        assertFalse(PlannerConfig(local.baseUrl, local.model, "demo").isValid)
+        val keyed = PlannerConfig(local.baseUrl, local.model, "demo")
+        assertTrue(keyed.isValid)
+        assertEquals("http://127.0.0.1:8080/v1/chat/completions", keyed.endpoint.toString())
         val remote = PlannerConfig("https://example.org:8443/proxy/v1/", "tiny", "fake-credential")
         assertTrue(remote.isValid)
         assertFalse(remote.toString().contains(remote.token))
         assertEquals("https://example.org:8443/proxy/v1/chat/completions", remote.endpoint.toString())
         for (base in listOf(
             "http://example.org/v1", "http://localhost/v1", "http://127.0.0.1.example.org/v1",
-            "http://127.0.0.1@example.org/v1", "http://127.1/v1", "http://[::1]/v1",
-            "file:///test/v1", "https://example.org", "https://example.org/v1?key=demo",
+            "http://[::1]/v1", "https://example.org", "https://example.org/api/v1/",
+            "https://example.org/v1beta/openai", "https://self-signed.example:8443/v1"
+        )) assertTrue(base, PlannerConfig(base, "tiny", "demo").isValid)
+        for (base in listOf(
+            "http://127.0.0.1@example.org/v1", "http://127.1/v1",
+            "file:///test/v1", "https://example.org/v1?key=demo",
             "https://example.org/v1#fragment", "https://demo:demo@example.org/v1",
             "https://example.org:0/v1", "https://example.org:65536/v1", "https://example.org:/v1",
             "https://example.org/../v1", "https://example.org/%2Fv1", "https://example.org//v1",
-            "https://example.org/v1/chat/completions", "https://example.org\u202e/v1"
+            "https://example.org\u202e/v1"
         )) assertFalse(base, PlannerConfig(base, "tiny").isValid)
         assertFalse(PlannerConfig("https://example.org/v1", "tiny", "demo\r\nHeader: x").isValid)
         assertFalse(PlannerConfig("https://example.org/v1", "tiny", "a".repeat(4097)).isValid)
